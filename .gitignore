@@ -1,0 +1,5 @@
+node_modules/
+.env
+.vercel/
+# Do NOT gitignore responses.json — it must be deployed with the app
+# .gitignore it only if you regenerate it as part of your build step

@@ -1,0 +1,8 @@
+{
+  "name": "wellness-score-app",
+  "version": "1.0.0",
+  "description": "AI-powered daily wellness score",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.52.0"
+  }
+}

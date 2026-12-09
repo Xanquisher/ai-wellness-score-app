@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Daily Wellness Score — Free 30-Second Health Check</title>
+  <meta name="description" content="Answer 3 quick questions and get your personalized daily wellness score powered by AI. Free, instant, no signup required." />
+
+  <!-- Open Graph for social sharing -->
+  <meta property="og:title" content="What's your wellness score today?" />
+  <meta property="og:description" content="3 questions. AI-powered score. Totally free. No signup." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-image.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Daily Wellness Score" />
+  <meta name="twitter:description" content="3 questions. AI score. Free, instant, no signup." />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">WellScore</span>
+      </div>
+      <p class="tagline">Your free daily AI wellness check</p>
+    </header>
+
+    <!-- Quiz Section -->
+    <main id="quiz-section">
+      <h1 class="headline">How is your body <em>really</em> doing today?</h1>
+      <p class="subheadline">Answer 3 questions. Get your personalized wellness score in seconds.</p>
+
+      <form id="quiz-form">
+
+        <!-- Q1: Sleep -->
+        <div class="question-block">
+          <p class="question-label">1. How did you sleep last night?</p>
+          <div class="button-group" role="group" aria-label="Sleep quality">
+            <button type="button" class="choice-btn" data-group="sleep" data-value="Poor">😴 Poor</button>
+            <button type="button" class="choice-btn" data-group="sleep" data-value="OK">😐 OK</button>
+            <button type="button" class="choice-btn" data-group="sleep" data-value="Great">😊 Great</button>
+          </div>
+        </div>
+
+        <!-- Q2: Stress -->
+        <div class="question-block">
+          <p class="question-label">2. How stressed are you right now?</p>
+          <div class="button-group" role="group" aria-label="Stress level">
+            <button type="button" class="choice-btn" data-group="stress" data-value="Low">😌 Low</button>
+            <button type="button" class="choice-btn" data-group="stress" data-value="Medium">😤 Medium</button>
+            <button type="button" class="choice-btn" data-group="stress" data-value="High">😰 High</button>
+          </div>
+        </div>
+
+        <!-- Q3: Energy -->
+        <div class="question-block">
+          <p class="question-label">3. How is your energy right now?</p>
+          <div class="button-group" role="group" aria-label="Energy level">
+            <button type="button" class="choice-btn" data-group="energy" data-value="Drained">🪫 Drained</button>
+            <button type="button" class="choice-btn" data-group="energy" data-value="Normal">⚡ Normal</button>
+            <button type="button" class="choice-btn" data-group="energy" data-value="Energized">🔋 Energized</button>
+          </div>
+        </div>
+
+        <button type="submit" id="submit-btn" class="submit-btn" disabled>
+          Get My Wellness Score
+        </button>
+
+      </form>
+    </main>
+
+    <!-- Loading State -->
+    <div id="loading-section" class="hidden">
+      <div class="loading-card">
+        <div class="spinner"></div>
+        <p class="loading-text">Analyzing your responses...</p>
+      </div>
+    </div>
+
+    <!-- Result Section -->
+    <div id="result-section" class="hidden">
+
+      <div class="result-card">
+
+        <!-- Score Ring -->
+        <div class="score-ring-wrapper">
+          <svg class="score-ring" viewBox="0 0 120 120" width="160" height="160">
+            <circle class="ring-bg" cx="60" cy="60" r="52" />
+            <circle id="ring-fill" class="ring-fill" cx="60" cy="60" r="52"
+              stroke-dasharray="327"
+              stroke-dashoffset="327"
+              transform="rotate(-90 60 60)" />
+          </svg>
+          <div class="score-center">
+            <span id="score-number" class="score-number">--</span>
+            <span class="score-label">/ 100</span>
+          </div>
+        </div>
+
+        <!-- AI Insight -->
+        <h2 id="result-headline" class="result-headline"></h2>
+        <div class="tip-block">
+          <span class="tip-icon">→</span>
+          <p id="result-tip" class="result-tip"></p>
+        </div>
+
+        <!-- Disclaimer -->
+        <p class="disclaimer">This is for informational purposes only and is not medical advice.</p>
+
+      </div>
+
+      <!-- Affiliate Recommendations (shown contextually by JS) -->
+      <div id="affiliate-section" class="affiliate-section">
+        <p class="affiliate-heading">Recommended for you today</p>
+        <div id="affiliate-cards" class="affiliate-cards"></div>
+      </div>
+
+      <!-- Share + Retry -->
+      <div class="action-buttons">
+        <button id="share-btn" class="btn-share">Share My Score</button>
+        <button id="retry-btn" class="btn-retry">Check Again Tomorrow</button>
+      </div>
+
+      <!-- AdSense Placeholder -->
+      <div class="ad-slot" id="ad-slot-bottom">
+        <!-- Google AdSense ad unit goes here after approval -->
+        <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script> -->
+        <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXX" data-ad-slot="XXXXXXXX" data-ad-format="auto"></ins> -->
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Free forever. No account needed. Powered by AI.</p>
+      <p class="footer-links">
+        <a href="/privacy.html">Privacy</a> · <a href="/about.html">About</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    // ── Affiliate data (contextual based on answers) ──────────────────────
+    const affiliates = {
+      sleep: [
+        {
+          name: "Calm",
+          tagline: "Fall asleep faster with guided sleep stories",
+          cta: "Try Free for 7 Days",
+          // Replace href with your actual Impact.com affiliate link
+          href: "https://www.calm.com",
+          emoji: "🌙"
+        },
+        {
+          name: "Eight Sleep",
+          tagline: "Smart mattress cover that regulates your temperature for deeper sleep",
+          cta: "See Offer",
+          href: "https://www.eightsleep.com",
+          emoji: "🛏️"
+        }
+      ],
+      stress: [
+        {
+          name: "Headspace",
+          tagline: "Science-backed meditation for stress and anxiety",
+          cta: "Start Free Trial",
+          href: "https://www.headspace.com",
+          emoji: "🧘"
+        },
+        {
+          name: "BetterHelp",
+          tagline: "Talk to a licensed therapist online — affordable and private",
+          cta: "Get Matched Today",
+          href: "https://www.betterhelp.com",
+          emoji: "💬"
+        }
+      ],
+      energy: [
+        {
+          name: "AG1 by Athletic Greens",
+          tagline: "One daily drink with 75 vitamins, minerals, and whole-food sourced ingredients",
+          cta: "Get a Free Welcome Kit",
+          href: "https://www.drinkag1.com",
+          emoji: "🥤"
+        },
+        {
+          name: "Noom",
+          tagline: "Psychology-based program to build lasting healthy habits",
+          cta: "Take the Quiz",
+          href: "https://www.noom.com",
+          emoji: "🌿"
+        }
+      ]
+    };
+
+    // ── State ────────────────────────────────────────────────────────────
+    const answers = { sleep: null, stress: null, energy: null };
+
+    // ── Choice buttons ───────────────────────────────────────────────────
+    document.querySelectorAll('.choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.group;
+        // Deselect siblings
+        document.querySelectorAll(`.choice-btn[data-group="${group}"]`).forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        answers[group] = btn.dataset.value;
+        // Enable submit when all 3 answered
+        const allAnswered = answers.sleep && answers.stress && answers.energy;
+        document.getElementById('submit-btn').disabled = !allAnswered;
+      });
+    });
+
+    // ── Form submit ──────────────────────────────────────────────────────
+    document.getElementById('quiz-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showSection('loading');
+
+      try {
+        const res = await fetch('/api/score', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(answers)
+        });
+
+        if (!res.ok) throw new Error('API error');
+        const data = await res.json();
+        renderResult(data);
+      } catch (err) {
+        // Fallback if API fails
+        renderResult({
+          score: 65,
+          headline: "We couldn't connect right now, but taking a moment to check in is already a win.",
+          tip: "Step outside for 2 minutes of fresh air — even a short break resets your nervous system."
+        });
+      }
+    });
+
+    // ── Render result ────────────────────────────────────────────────────
+    function renderResult({ score, headline, tip }) {
+      document.getElementById('score-number').textContent = score;
+      document.getElementById('result-headline').textContent = headline;
+      document.getElementById('result-tip').textContent = tip;
+
+      // Animate score ring
+      const circumference = 327;
+      const offset = circumference - (score / 100) * circumference;
+      const ring = document.getElementById('ring-fill');
+      setTimeout(() => {
+        ring.style.strokeDashoffset = offset;
+      }, 100);
+
+      // Color the ring based on score
+      const scoreEl = document.getElementById('score-number');
+      if (score >= 75) {
+        ring.style.stroke = '#10b981'; // green
+        scoreEl.style.color = '#10b981';
+      } else if (score >= 50) {
+        ring.style.stroke = '#f59e0b'; // amber
+        scoreEl.style.color = '#f59e0b';
+      } else {
+        ring.style.stroke = '#ef4444'; // red
+        scoreEl.style.color = '#ef4444';
+      }
+
+      // Show contextual affiliate cards
+      renderAffiliates(score);
+
+      showSection('result');
+    }
+
+    // ── Contextual affiliates ────────────────────────────────────────────
+    function renderAffiliates(score) {
+      // Pick affiliates based on worst answer
+      let category = 'energy';
+      if (answers.sleep === 'Poor') category = 'sleep';
+      else if (answers.stress === 'High') category = 'stress';
+      else if (answers.energy === 'Drained') category = 'energy';
+
+      const cards = affiliates[category];
+      const container = document.getElementById('affiliate-cards');
+      container.innerHTML = cards.map(a => `
+        <a class="affiliate-card" href="${a.href}" target="_blank" rel="noopener sponsored">
+          <span class="affiliate-emoji">${a.emoji}</span>
+          <div class="affiliate-info">
+            <strong>${a.name}</strong>
+            <p>${a.tagline}</p>
+          </div>
+          <span class="affiliate-cta">${a.cta} →</span>
+        </a>
+      `).join('');
+    }
+
+    // ── Share button ─────────────────────────────────────────────────────
+    document.getElementById('share-btn').addEventListener('click', () => {
+      const score = document.getElementById('score-number').textContent;
+      const text = `My AI wellness score today is ${score}/100 — find out yours free at ${window.location.href}`;
+      if (navigator.share) {
+        navigator.share({ title: 'My Wellness Score', text });
+      } else {
+        const tweet = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+        window.open(tweet, '_blank');
+      }
+    });
+
+    // ── Retry button ─────────────────────────────────────────────────────
+    document.getElementById('retry-btn').addEventListener('click', () => {
+      answers.sleep = null;
+      answers.stress = null;
+      answers.energy = null;
+      document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+      document.getElementById('submit-btn').disabled = true;
+      showSection('quiz');
+    });
+
+    // ── Section switcher ─────────────────────────────────────────────────
+    function showSection(name) {
+      document.getElementById('quiz-section').classList.add('hidden');
+      document.getElementById('loading-section').classList.add('hidden');
+      document.getElementById('result-section').classList.add('hidden');
+      if (name === 'quiz') document.getElementById('quiz-section').classList.remove('hidden');
+      if (name === 'loading') document.getElementById('loading-section').classList.remove('hidden');
+      if (name === 'result') document.getElementById('result-section').classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>
